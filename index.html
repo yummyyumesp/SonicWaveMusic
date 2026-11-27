@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SonicSpace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side" aria-label="Navigation">
+  <h1><span class="dot"></span>SonicSpace</h1>
+  <nav>
+    <button data-v="home" class="on">Home</button>
+    <button data-v="library">My Library</button>
+    <button data-v="favs">Favorites</button>
+    <button data-v="recent">Recently Played</button>
+    <button data-v="viz">Visualizer</button>
+    <button data-v="eq">Equalizer</button>
+    <button data-v="set">Settings</button>
+  </nav>
+</aside>
+<main>
+  <header>
+    <button id="menu" aria-label="Toggle menu">☰</button>
+    <input id="q" type="search" placeholder="Search title, artist, album" aria-label="Search">
+    <button id="imp" class="pri">+ Import</button>
+    <input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden>
+  </header>
+  <section id="list" class="view"></section>
+  <section id="viz" class="view" hidden>
+    <div class="bar">
+      <select id="mode" aria-label="Visualizer mode"><option value="bars">Spectrum Bars</option><option value="circle">Circular</option><option value="wave">Waveform</option></select>
+      <label>Sensitivity <input id="sens" type="range" min="0.5" max="2.5" step="0.1"></label>
+      <button id="fs">Fullscreen</button>
+    </div>
+    <canvas id="cv"></canvas>
+  </section>
+  <section id="eq" class="view" hidden></section>
+  <section id="set" class="view" hidden>
+    <h2>Settings</h2>
+    <label class="srow">Accent color <input id="accent" type="color"></label>
+    <div class="srow"><span>Clear local library<br><small>Removes all imported tracks from this browser.</small></span><button id="clear">Clear</button></div>
+    <p><small>Playback uses your original files. SonicSpace does not enhance audio quality beyond the source.</small></p>
+  </section>
+</main>
+<footer id="player">
+  <div class="np"><div id="pArt" class="art"></div><div class="meta"><b id="pTitle">Nothing playing</b><small id="pArtist">Import music to start</small></div><button id="pFav" aria-label="Favorite">♡</button></div>
+  <div class="ctl">
+    <div class="btns">
+      <button id="shuf" aria-label="Shuffle" aria-pressed="false">⇄</button>
+      <button id="prev" aria-label="Previous">⏮</button>
+      <button id="pp" class="pri round" aria-label="Play">▶</button>
+      <button id="next" aria-label="Next">⏭</button>
+      <button id="rep" aria-label="Repeat" aria-pressed="false">↻</button>
+    </div>
+    <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div>
+  </div>
+  <div class="vol"><button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+</footer>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
